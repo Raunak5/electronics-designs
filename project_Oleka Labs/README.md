@@ -4,43 +4,45 @@ Custom 4-layer, single-sided SMT PCB designed in **KiCad 9.0.3** to drive a **Wa
 
 ---
 
-## Documentation & Schematic
+#### Documentation & Schematic
 
-- **Full Schematic PDF (All Sheets):** [`docs/epd_g431_board_schematic.pdf`](docs/epd_g431_board_schematic.pdf)
-- **Inline Schematic Previews** *(export to `docs/schematic_svg/` via KiCad if not yet generated)*:
-  - `01_Power`: `docs/schematic_svg/epd_g431_board-01_Power.svg`
-  - `02_MCU_Debug`: `docs/schematic_svg/epd_g431_board-02_MCU_Debug.svg`
-  - `03_Eink_Display`: `docs/schematic_svg/epd_g431_board-03_Eink_Display.svg`
+- Full Schematic PDF (All Sheets): [docs/epd_g431_board.pdf](docs/epd_g431_board.pdf)
+
+- Inline Schematic Previews:
+  - 01_Power: docs/schematic_svg/epd_g431_board-01_Power.svg
+  - 02_MCU_Debug: docs/schematic_svg/epd_g431_board-02_MCU_Debug.svg
+  - 03_Eink_Display: docs/schematic_svg/epd_g431_board-03_Eink_Display.svg
 
 ---
 
 ## Hardware Overview
 
-| Feature | Specification |
-| :--- | :--- |
-| **MCU** | `STM32G431CBT6` (Arm Cortex-M4, 170 MHz, LQFP-48) |
-| **Display** | Waveshare 3.52″ B/W V1.1 raw EPD panel (`240 × 360`, `54.41 × 84.70 mm` outline) |
-| **Display Interface** | 24-pin `0.5 mm` FPC (`Hirose FH12-24S-0.5SH`), 4-wire SPI (`BS` tied to `GND`, $\le 4\text{ MHz}$) |
-| **Power & USB** | USB-C 2.0 (`GCT USB4105`), `USBLC6-2SC6` ESD protection, `500 mA` PPTC fuse, `AP2112K-3.3` LDO |
-| **E-Ink Power Stage** | `AO3401A` high-side load switch, `BSS138` boost driver (`68 µH`), `MBR0540` Schottky diodes |
-| **Debug & UI** | `2×5` 1.27 mm ARM SWD header (`J2`), `1×4` UART debug header (`J3`), `RESET`/`BOOT0` buttons, `PWR`/`USR` LEDs |
-| **Board Size & Assembly** | `85 × 55 mm` rounded (`2 mm` radius), 4× `M3` corner mounting holes, single-sided `F.Cu` SMT |
+| Feature                   | Specification                                                                                                  |
+|:------------------------- |:-------------------------------------------------------------------------------------------------------------- |
+| **MCU**                   | `STM32G431CBT6` (Arm Cortex-M4, 170 MHz, LQFP-48)                                                              |
+| **Display**               | Waveshare 3.52″ B/W V1.1 raw EPD panel (`240 × 360`, `54.41 × 84.70 mm` outline)                               |
+| **Display Interface**     | 24-pin `0.5 mm` FPC (`Hirose FH12-24S-0.5SH`), 4-wire SPI (`BS` tied to `GND`, $\le 4\text{ MHz}$)             |
+| **Power & USB**           | USB-C 2.0 (`GCT USB4105`), `USBLC6-2SC6` ESD protection, `500 mA` PPTC fuse, `AP2112K-3.3` LDO                 |
+| **E-Ink Power Stage**     | `AO3401A` high-side load switch, `BSS138` boost driver (`68 µH`), `MBR0540` Schottky diodes                    |
+| **Debug & UI**            | `2×5` 1.27 mm ARM SWD header (`J2`), `1×4` UART debug header (`J3`), `RESET`/`BOOT0` buttons, `PWR`/`USR` LEDs |
+| **Board Size & Assembly** | `85 × 55 mm` rounded (`2 mm` radius), 4× `M3` corner mounting holes, single-sided `F.Cu` SMT                   |
 
 ---
 
 ## 4-Layer PCB Stackup (`JLC04161H-7628`)
 
-| Layer | Role | Thickness | Notes |
-| :--- | :--- | :---: | :--- |
-| **`F.Cu`** | Top Signal + Components | `0.035 mm` (1 oz) | USB diff pair, SPI, boost switching loop |
-| *Dielectric 1* | Prepreg `7628 × 1` | `0.2104 mm` | $\varepsilon_r \approx 4.4$ |
-| **`In1.Cu`** (`In1.Cu:GND`) | Solid `GND` Plane | `0.0152 mm` (0.5 oz) | Kept unbroken beneath `USB_DM`/`USB_DP` and MCU |
-| *Dielectric 2* | FR-4 Core | `1.065 mm` | $\varepsilon_r \approx 4.6$ |
-| **`In2.Cu`** (`In2.Cu:+3V3`) | `+3V3` Power Plane | `0.0152 mm` (0.5 oz) | Board-wide power pour |
-| *Dielectric 3* | Prepreg `7628 × 1` | `0.2104 mm` | $\varepsilon_r \approx 4.4$ |
-| **`B.Cu`** | Bottom Overflow + `GND` Pour | `0.035 mm` (1 oz) | Minimal overflow routing + ground pour |
+| Layer                        | Role                         | Thickness            | Notes                                           |
+|:---------------------------- |:---------------------------- |:--------------------:|:----------------------------------------------- |
+| **`F.Cu`**                   | Top Signal + Components      | `0.035 mm` (1 oz)    | USB diff pair, SPI, boost switching loop        |
+| *Dielectric 1*               | Prepreg `7628 × 1`           | `0.2104 mm`          | $\varepsilon_r \approx 4.4$                     |
+| **`In1.Cu`** (`In1.Cu:GND`)  | Solid `GND` Plane            | `0.0152 mm` (0.5 oz) | Kept unbroken beneath `USB_DM`/`USB_DP` and MCU |
+| *Dielectric 2*               | FR-4 Core                    | `1.065 mm`           | $\varepsilon_r \approx 4.6$                     |
+| **`In2.Cu`** (`In2.Cu:+3V3`) | `+3V3` Power Plane           | `0.0152 mm` (0.5 oz) | Board-wide power pour                           |
+| *Dielectric 3*               | Prepreg `7628 × 1`           | `0.2104 mm`          | $\varepsilon_r \approx 4.4$                     |
+| **`B.Cu`**                   | Bottom Overflow + `GND` Pour | `0.035 mm` (1 oz)    | Minimal overflow routing + ground pour          |
 
 ### Netclasses
+
 - **`Default`:** `0.20 mm` trace width, `0.15 mm` clearance, `0.60 / 0.30 mm` vias
 - **`Power` (`*VBUS_RAW`, `+5V`, `+3V3`, `*EPD_3V3`):** `0.50 mm` width, `0.20 mm` clearance
 - **`HV_EPD` (`*SW_BOOST`, `*CP_NEG`, `*VGH`, `*VGL`, `*VSH`, `*VSL`, `*VDHR`, `*VCOM`):** `0.30 mm` width, `0.20 mm` clearance
