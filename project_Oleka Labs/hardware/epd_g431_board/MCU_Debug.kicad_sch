@@ -4510,7 +4510,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x04"
+		(property "Value" "UART_DEBUG"
 			(at 173.99 123.1899 0)
 			(effects
 				(font
@@ -5702,7 +5702,7 @@
 				)
 			)
 		)
-		(property "Value" "SW_Push"
+		(property "Value" "BOOT0"
 			(at 58.42 116.84 0)
 			(effects
 				(font
