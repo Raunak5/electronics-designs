@@ -1,0 +1,140 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "f30c5986-504e-4296-9fd2-dec3a4e01678")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 114.3 64.77)
+		(size 67.31 45.72)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9e07e12b-fca8-4495-8a37-3858af23c8b2")
+		(property "Sheetname" "02_MCU_Debug"
+			(at 114.3 64.0584 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "MCU_Debug.kicad_sch"
+			(at 114.3 111.0746 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "epd_g431_board"
+				(path "/f30c5986-504e-4296-9fd2-dec3a4e01678"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210.82 57.15)
+		(size 39.37 62.23)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b0fe419b-740a-4ebe-82c9-0772c3fb8af6")
+		(property "Sheetname" "03_Eink_Display"
+			(at 210.82 56.4384 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Eink_Display.kicad_sch"
+			(at 210.82 119.9646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "epd_g431_board"
+				(path "/f30c5986-504e-4296-9fd2-dec3a4e01678"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 29.21 60.96)
+		(size 55.88 48.26)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "d1e583ce-5a9b-45e8-be8b-0ca0599ce326")
+		(property "Sheetname" "01_Power"
+			(at 29.21 60.2484 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 29.21 109.8046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "epd_g431_board"
+				(path "/f30c5986-504e-4296-9fd2-dec3a4e01678"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
